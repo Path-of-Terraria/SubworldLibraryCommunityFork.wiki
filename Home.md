@@ -8,4 +8,32 @@ Anything explicitly listed here is in addition to, or an alteration to the exist
 * Fixes an issue with sending packets to subworlds that have already been closed.
 
 ### Additional Features in Community Edition
-* None at this time
+* Previous Position Remembering (See below section)
+
+#### Returning Players to Their Previous Position
+
+Subworld Library Community Edition can remember where a player left an opted-in subworld and restore that position when the player returns to the same active instance.
+
+This is useful for:
+
+- Return portals
+- Temporary trips back to the overworld
+- Hub-and-instance traversal
+- Leaving a subworld to manage inventory before continuing
+
+##### Enabling return positions
+
+Override `ReturnToPreviousPosition` in the subworld:
+
+```csharp
+using SubworldLibraryCommunityFork;
+
+public class ExampleSubworld : Subworld
+{
+    public override int Width => 1000;
+    public override int Height => 1000;
+
+    public override bool ShouldSave => true;
+
+    public override bool ReturnToPreviousPosition => true;
+}
